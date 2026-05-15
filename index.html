@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Solar Panel — How Sunlight Becomes Electricity | by Annas Shakeel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --sun: #FFD93D;
+      --orange: #FF8C00;
+      --sky: #0A1628;
+      --panel-blue: #1A3A5C;
+      --panel-cell: #1E5F8A;
+      --glow: #4FC3F7;
+      --green: #00E676;
+      --white: #F0F4F8;
+      --muted: #8899AA;
+      --bg: #060E1A;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, #1a2e4a 0%, var(--bg) 70%);
+    }
+
+    /* Sky gradient background */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #0D1F3C 0%, #060E1A 100%);
+      z-index: 0;
+    }
+
+    /* Stars */
+    .stars {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .star {
+      position: absolute;
+      width: 2px; height: 2px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0;
+      animation: twinkle var(--d, 3s) var(--delay, 0s) infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; }
+      50% { opacity: var(--op, 0.8); }
+    }
+
+    /* Animated sun */
+    .sun-wrapper {
+      position: absolute;
+      top: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+    }
+    .sun {
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFF9C4 0%, #FFD93D 40%, #FF8C00 100%);
+      box-shadow:
+        0 0 40px 20px #FFD93D88,
+        0 0 100px 50px #FF8C0055,
+        0 0 200px 100px #FF8C0022;
+      animation: pulse-sun 3s ease-in-out infinite;
+    }
+    @keyframes pulse-sun {
+      0%, 100% { box-shadow: 0 0 40px 20px #FFD93D88, 0 0 100px 50px #FF8C0055; }
+      50% { box-shadow: 0 0 60px 30px #FFD93DAA, 0 0 150px 70px #FF8C0077; }
+    }
+
+    /* Sun rays */
+    .sun-rays {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 300px; height: 300px;
+      animation: spin-rays 20s linear infinite;
+    }
+    .ray {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 2px;
+      height: 60px;
+      background: linear-gradient(to top, transparent, #FFD93D88);
+      transform-origin: bottom center;
+      border-radius: 2px;
+    }
+    @keyframes spin-rays { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+    /* Photon particles */
+    .photon {
+      position: absolute;
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: #FFD93D;
+      box-shadow: 0 0 8px #FFD93D;
+      animation: fall var(--fd, 2s) var(--fdelay, 0s) infinite linear;
+      top: 0;
+    }
+    @keyframes fall {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--fx, 0px), 600px) scale(0.2); opacity: 0; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      margin-top: 220px;
+      padding: 0 24px;
+    }
+
+    .hero-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: var(--glow);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      animation: fadeUp 1s 0.3s both;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(52px, 10vw, 110px);
+      line-height: 0.95;
+      background: linear-gradient(135deg, #FFD93D 0%, #FF8C00 50%, #FFD93D 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeUp 1s 0.5s both;
+    }
+
+    .hero-sub {
+      margin-top: 20px;
+      font-size: 18px;
+      color: var(--muted);
+      font-weight: 300;
+      letter-spacing: 0.5px;
+      animation: fadeUp 1s 0.7s both;
+    }
+
+    .scroll-cta {
+      margin-top: 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      animation: fadeUp 1s 1s both;
+      cursor: pointer;
+    }
+    .scroll-cta span {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--muted);
+    }
+    .scroll-arrow {
+      width: 24px; height: 24px;
+      border-right: 2px solid var(--glow);
+      border-bottom: 2px solid var(--glow);
+      transform: rotate(45deg);
+      animation: bounce-arrow 2s infinite;
+    }
+    @keyframes bounce-arrow {
+      0%, 100% { transform: rotate(45deg) translateY(0); }
+      50% { transform: rotate(45deg) translateY(6px); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── AUTHOR BANNER ── */
+    .author-banner {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(6,14,26,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #1E3A5C;
+      padding: 10px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .author-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .author-sun-icon {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFF9C4, #FFD93D, #FF8C00);
+      box-shadow: 0 0 10px #FFD93D88;
+      animation: pulse-sun 3s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    .author-site-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      background: linear-gradient(135deg, #FFD93D, #FF8C00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 1px;
+    }
+    .author-credit {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .author-credit strong {
+      color: var(--glow);
+      font-size: 12px;
+    }
+    .author-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      animation: blink-dot 2s ease-in-out infinite;
+    }
+    @keyframes blink-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* ── HOUSE SCENE SECTION ── */
+    .house-section {
+      padding: 100px 24px 60px;
+      background: linear-gradient(180deg, #060E1A 0%, #080F1E 100%);
+      overflow: hidden;
+    }
+    .house-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .house-scene-wrap {
+      margin-top: 60px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .house-canvas {
+      width: 100%;
+      max-width: 860px;
+      position: relative;
+    }
+
+    /* Sky background */
+    .scene-sky {
+      width: 100%;
+      height: 320px;
+      background: linear-gradient(180deg, #0B1D35 0%, #1A3A5C 60%, #2E6B8A 100%);
+      border-radius: 20px 20px 0 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Clouds */
+    .cloud {
+      position: absolute;
+      background: rgba(255,255,255,0.07);
+      border-radius: 50px;
+      animation: drift var(--cspeed, 18s) linear infinite;
+    }
+    .cloud::before, .cloud::after {
+      content: '';
+      position: absolute;
+      background: inherit;
+      border-radius: 50%;
+    }
+    @keyframes drift {
+      0% { transform: translateX(-200px); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateX(110%); opacity: 0; }
+    }
+
+    /* Scene sun */
+    .scene-sun {
+      position: absolute;
+      top: 30px;
+      right: 14%;
+      width: 70px; height: 70px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFF9C4 0%, #FFD93D 45%, #FF8C00 100%);
+      box-shadow: 0 0 30px 15px #FFD93D66, 0 0 80px 40px #FF8C0033;
+      animation: pulse-sun 3s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    /* Sun beam rays hitting roof */
+    .sun-beams {
+      position: absolute;
+      top: 60px; right: 14%;
+      width: 70px; height: 70px;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .beam-line {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 1px;
+      background: linear-gradient(to bottom, #FFD93D88, transparent);
+      transform-origin: top center;
+      animation: beam-pulse 2s ease-in-out infinite;
+    }
+    @keyframes beam-pulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.9; }
+    }
+
+    /* Flying photon dots from sun to panels */
+    .flying-photon {
+      position: absolute;
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: #FFD93D;
+      box-shadow: 0 0 8px #FFD93D, 0 0 16px #FF8C00;
+      animation: fly-to-panel var(--fpt, 1.8s) var(--fpd, 0s) ease-in infinite;
+      top: 65px;
+      right: 17%;
+      z-index: 5;
+    }
+    @keyframes fly-to-panel {
+      0%   { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--fpx, -180px), var(--fpy, 160px)) scale(0.3); opacity: 0; }
+    }
+
+    /* Ground / grass */
+    .scene-ground {
+      width: 100%;
+      height: 80px;
+      background: linear-gradient(180deg, #1A3A1A 0%, #0F2010 100%);
+      border-radius: 0 0 20px 20px;
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      overflow: hidden;
+    }
+
+    /* House structure */
+    .house {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 340px;
+      z-index: 3;
+    }
+
+    /* Roof */
+    .roof {
+      position: relative;
+      width: 100%;
+      height: 0;
+      border-left: 50px solid transparent;
+      border-right: 50px solid transparent;
+      border-bottom: 110px solid #8B4513;
+      filter: drop-shadow(0 -4px 12px rgba(0,0,0,0.5));
+    }
+    .roof-inner {
+      position: absolute;
+      top: 18px; left: -40px;
+      width: calc(100% - 20px);
+      height: 85px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      z-index: 4;
+    }
+
+    /* Solar panels on roof */
+    .solar-panels-roof {
+      display: flex;
+      gap: 3px;
+      transform: skewX(-2deg);
+      width: 100%;
+      padding: 0 4px;
+    }
+    .panel-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .roof-panel {
+      height: 24px;
+      background: linear-gradient(135deg, #0B2A4A 0%, #1A5F8A 50%, #0D3B5E 100%);
+      border: 1px solid #2980B9;
+      border-radius: 2px;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Panel cell grid lines */
+    .roof-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(90deg, transparent, transparent 30%, rgba(41,128,185,0.3) 30%, rgba(41,128,185,0.3) 31%),
+        repeating-linear-gradient(0deg, transparent, transparent 30%, rgba(41,128,185,0.3) 30%, rgba(41,128,185,0.3) 31%);
+    }
+    /* Panel glow animation */
+    .roof-panel::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 30%, rgba(79,195,247,0.25) 50%, transparent 70%);
+      animation: panel-shine var(--ps, 3s) var(--psd, 0s) ease-in-out infinite;
+    }
+    @keyframes panel-shine {
+      0%, 100% { opacity: 0; transform: translateX(-100%); }
+      50% { opacity: 1; transform: translateX(100%); }
+    }
+
+    /* Electricity spark from panels down wall */
+    .elec-wire {
+      position: absolute;
+      right: 30px;
+      top: 18px;
+      width: 3px;
+      background: linear-gradient(to bottom, #4FC3F7, #00E676);
+      border-radius: 2px;
+      z-index: 10;
+      box-shadow: 0 0 8px #4FC3F7;
+      animation: wire-glow 1.5s ease-in-out infinite;
+    }
+    @keyframes wire-glow {
+      0%, 100% { box-shadow: 0 0 4px #4FC3F7; opacity: 0.7; }
+      50% { box-shadow: 0 0 14px #4FC3F7, 0 0 24px #00E676; opacity: 1; }
+    }
+    .elec-spark {
+      position: absolute;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #00E676;
+      box-shadow: 0 0 10px #00E676;
+      right: 28px;
+      animation: spark-travel var(--st, 2s) var(--sd, 0s) linear infinite;
+      z-index: 11;
+    }
+    @keyframes spark-travel {
+      0% { top: 18px; opacity: 1; }
+      100% { top: calc(100% - 20px); opacity: 0.2; }
+    }
+
+    /* House walls */
+    .house-walls {
+      width: 100%;
+      height: 160px;
+      background: linear-gradient(180deg, #C8A882 0%, #B8956A 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Windows */
+    .windows {
+      display: flex;
+      gap: 24px;
+      position: absolute;
+      top: 28px;
+    }
+    .window {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, #FFE0B2, #FFD93D44);
+      border: 3px solid #8B6914;
+      border-radius: 3px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 12px #FFD93D55;
+      animation: window-glow 3s ease-in-out infinite;
+    }
+    @keyframes window-glow {
+      0%, 100% { box-shadow: 0 0 8px #FFD93D44; }
+      50% { box-shadow: 0 0 20px #FFD93D88, inset 0 0 10px #FFD93D22; }
+    }
+    .window::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 0; right: 0;
+      height: 2px;
+      background: #8B6914;
+    }
+    .window::after {
+      content: '';
+      position: absolute;
+      left: 50%; top: 0; bottom: 0;
+      width: 2px;
+      background: #8B6914;
+    }
+
+    /* Door */
+    .door {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px; height: 80px;
+      background: linear-gradient(180deg, #6B3A1F, #4A2610);
+      border: 3px solid #3A1A08;
+      border-bottom: none;
+      border-radius: 3px 3px 0 0;
+    }
+    .door-knob {
+      position: absolute;
+      right: 8px; top: 50%;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #FFD93D;
+      box-shadow: 0 0 4px #FFD93D;
+    }
+
+    /* Energy label on house */
+    .energy-label {
+      position: absolute;
+      bottom: 10px;
+      right: -100px;
+      background: rgba(0,230,118,0.12);
+      border: 1px solid var(--green);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      color: var(--green);
+      white-space: nowrap;
+      animation: fadeUp 1s 1s both;
+    }
+    .energy-label::before {
+      content: '⚡';
+      margin-right: 4px;
+    }
+
+    /* Info labels around the scene */
+    .scene-label {
+      position: absolute;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: var(--sun);
+      background: rgba(6,14,26,0.75);
+      border: 1px solid #FFD93D44;
+      border-radius: 6px;
+      padding: 5px 10px;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .label-line {
+      position: absolute;
+      background: #FFD93D44;
+      z-index: 1;
+    }
+
+    /* Trees */
+    .tree {
+      position: absolute;
+      bottom: 0;
+    }
+    .tree-trunk {
+      width: 10px; height: 30px;
+      background: #4A2610;
+      margin: 0 auto;
+      border-radius: 2px;
+    }
+    .tree-top {
+      width: 0; height: 0;
+      border-left: 22px solid transparent;
+      border-right: 22px solid transparent;
+      border-bottom: 40px solid #1A5C2E;
+      position: relative;
+      top: -8px;
+    }
+    .tree-top2 {
+      width: 0; height: 0;
+      border-left: 16px solid transparent;
+      border-right: 16px solid transparent;
+      border-bottom: 30px solid #27AE60;
+      position: relative;
+      top: -42px;
+      left: 3px;
+    }
+
+    /* Scene bottom stats */
+    .scene-stats {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+    .scene-stat {
+      background: #0A1628;
+      border: 1px solid #1E3A5C;
+      border-radius: 10px;
+      padding: 12px 20px;
+      text-align: center;
+      min-width: 120px;
+    }
+    .scene-stat-val {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      color: var(--sun);
+    }
+    .scene-stat-lbl {
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Panel SVG shimmer */
+    .panel-shimmer {
+      animation: svg-shine 2.5s ease-in-out infinite;
+    }
+    .panel-shimmer2 {
+      animation: svg-shine 2.5s ease-in-out infinite;
+      animation-delay: 1.2s;
+    }
+    @keyframes svg-shine {
+      0%, 100% { opacity: 0; }
+      50% { opacity: 0.5; }
+    }
+
+    /* ── SECTION BASE ── */
+    section {
+      padding: 100px 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: var(--glow);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 6vw, 64px);
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .section-body {
+      font-size: 17px;
+      line-height: 1.8;
+      color: #B0C4D8;
+      max-width: 700px;
+    }
+
+    /* ── WHAT IS SOLAR ── */
+    .what-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 60px;
+    }
+    @media (max-width: 700px) { .what-grid { grid-template-columns: 1fr; } }
+
+    .what-card {
+      background: linear-gradient(135deg, #0D1F3C 0%, #091524 100%);
+      border: 1px solid #1E3A5C;
+      border-radius: 16px;
+      padding: 32px;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .what-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--glow);
+    }
+    .what-card .icon {
+      font-size: 36px;
+      margin-bottom: 16px;
+    }
+    .what-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      color: var(--sun);
+      margin-bottom: 10px;
+    }
+    .what-card p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── INTERACTIVE SOLAR CELL DIAGRAM ── */
+    .diagram-section {
+      padding: 100px 24px;
+      background: linear-gradient(180deg, var(--bg) 0%, #0A1628 50%, var(--bg) 100%);
+    }
+    .diagram-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .solar-cell-diagram {
+      margin-top: 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      position: relative;
+    }
+
+    /* Animated photon beam */
+    .photon-beam {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 20px;
+      animation: beam-fall 2s ease-in-out infinite;
+    }
+    @keyframes beam-fall {
+      0%, 100% { transform: translateY(0); opacity: 1; }
+      50% { transform: translateY(10px); opacity: 0.7; }
+    }
+    .beam-particle {
+      width: 10px; height: 30px;
+      background: linear-gradient(to bottom, #FFD93D, transparent);
+      border-radius: 5px;
+      animation: particle-glow 1.5s ease-in-out infinite;
+    }
+    .beam-particle:nth-child(2) { animation-delay: 0.2s; }
+    .beam-particle:nth-child(3) { animation-delay: 0.4s; }
+    .beam-particle:nth-child(4) { animation-delay: 0.6s; }
+    .beam-particle:nth-child(5) { animation-delay: 0.8s; }
+    @keyframes particle-glow {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; box-shadow: 0 0 10px #FFD93D; }
+    }
+
+    /* Layer stack */
+    .cell-stack {
+      width: min(480px, 90vw);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 0 60px #1A3A5C88, 0 40px 80px rgba(0,0,0,0.5);
+    }
+
+    .cell-layer {
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: filter 0.3s;
+      position: relative;
+    }
+    .cell-layer:hover { filter: brightness(1.2); }
+    .cell-layer.anti-reflect { background: #1A2E4A; border-bottom: 1px solid #1E3A5C; }
+    .cell-layer.n-type { background: #0D3B5E; border-bottom: 2px solid #2980B9; }
+    .cell-layer.junction { background: linear-gradient(135deg, #0D3B5E 50%, #1A5C2E 50%); border-bottom: 2px solid #27AE60; }
+    .cell-layer.p-type { background: #1A5C2E; border-bottom: 1px solid #27AE60; }
+    .cell-layer.back-contact { background: #2C2C2C; }
+
+    .layer-name {
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: white;
+    }
+    .layer-desc {
+      font-size: 12px;
+      color: rgba(255,255,255,0.6);
+      text-align: right;
+      max-width: 180px;
+      line-height: 1.4;
+    }
+
+    /* Electron animation */
+    .electron-flow {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: var(--green);
+    }
+    .e-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px var(--green);
+      animation: flow-right 2s linear infinite;
+    }
+    .e-dot:nth-child(2) { animation-delay: 0.66s; }
+    .e-dot:nth-child(3) { animation-delay: 1.33s; }
+    @keyframes flow-right {
+      0% { transform: translateX(-60px); opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { transform: translateX(60px); opacity: 0; }
+    }
+
+    /* ── STEP PROCESS ── */
+    .steps-section { padding: 100px 24px; }
+    .steps-inner { max-width: 1100px; margin: 0 auto; }
+
+    .steps-grid {
+      margin-top: 60px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0;
+      position: relative;
+    }
+    .steps-grid::before {
+      content: '';
+      position: absolute;
+      top: 36px;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--glow) 20%, var(--green) 80%, transparent);
+    }
+    @media (max-width: 700px) { .steps-grid::before { display: none; } }
+
+    .step-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 16px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s;
+    }
+    .step-item.visible { opacity: 1; transform: translateY(0); }
+
+    .step-num {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--panel-blue), var(--panel-cell));
+      border: 2px solid var(--glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      color: var(--sun);
+      margin-bottom: 20px;
+      box-shadow: 0 0 20px #4FC3F733;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      color: var(--glow);
+      margin-bottom: 8px;
+    }
+    .step-text {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── LIVE SIMULATOR ── */
+    .sim-section {
+      padding: 100px 24px;
+      background: linear-gradient(180deg, var(--bg) 0%, #050B14 100%);
+    }
+    .sim-inner { max-width: 900px; margin: 0 auto; }
+
+    .simulator {
+      margin-top: 60px;
+      background: linear-gradient(135deg, #0A1628, #0D1F3C);
+      border: 1px solid #1E3A5C;
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 0 60px #0A162888;
+    }
+
+    .sim-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+    @media (max-width: 600px) { .sim-controls { grid-template-columns: 1fr; } }
+
+    .control-group label {
+      display: block;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--glow);
+      margin-bottom: 10px;
+    }
+    .control-group input[type=range] {
+      width: 100%;
+      -webkit-appearance: none;
+      height: 4px;
+      background: #1E3A5C;
+      border-radius: 2px;
+      outline: none;
+    }
+    .control-group input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: var(--sun);
+      cursor: pointer;
+      box-shadow: 0 0 10px #FFD93D88;
+    }
+    .control-value {
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      color: var(--sun);
+      margin-top: 6px;
+    }
+
+    .sim-output {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 500px) { .sim-output { grid-template-columns: 1fr; } }
+
+    .output-card {
+      background: #060E1A;
+      border: 1px solid #1E3A5C;
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+    }
+    .output-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .output-value {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 42px;
+      line-height: 1;
+    }
+    .output-unit {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Energy meter bar */
+    .energy-bar-wrap {
+      margin-top: 30px;
+    }
+    .energy-bar-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--glow);
+      margin-bottom: 8px;
+    }
+    .energy-bar-bg {
+      background: #060E1A;
+      height: 12px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid #1E3A5C;
+    }
+    .energy-bar-fill {
+      height: 100%;
+      border-radius: 6px;
+      background: linear-gradient(90deg, var(--glow), var(--green));
+      transition: width 0.5s ease;
+      box-shadow: 0 0 12px var(--green);
+    }
+
+    /* ── TYPES OF PANELS ── */
+    .types-section { padding: 100px 24px; }
+    .types-inner { max-width: 1100px; margin: 0 auto; }
+
+    .types-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 60px;
+    }
+
+    .type-card {
+      background: linear-gradient(135deg, #0A1628 0%, #0D1F3C 100%);
+      border: 1px solid #1E3A5C;
+      border-radius: 20px;
+      padding: 36px 28px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .type-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      border-radius: 20px 20px 0 0;
+    }
+    .type-card.mono::after { background: linear-gradient(90deg, var(--glow), #2980B9); }
+    .type-card.poly::after { background: linear-gradient(90deg, #27AE60, var(--green)); }
+    .type-card.thin::after { background: linear-gradient(90deg, var(--orange), var(--sun)); }
+
+    .type-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    .type-efficiency {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 52px;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .type-card.mono .type-efficiency { color: var(--glow); }
+    .type-card.poly .type-efficiency { color: var(--green); }
+    .type-card.thin .type-efficiency { color: var(--sun); }
+
+    .type-name {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .type-card h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px;
+      color: white;
+      margin-bottom: 12px;
+    }
+    .type-card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .type-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-family: 'Space Mono', monospace;
+      background: #1A3A5C;
+      color: var(--glow);
+    }
+
+    /* ── FACTS BAND ── */
+    .facts-band {
+      padding: 60px 0;
+      overflow: hidden;
+      background: #060E1A;
+      border-top: 1px solid #1E3A5C;
+      border-bottom: 1px solid #1E3A5C;
+    }
+    .facts-ticker {
+      display: flex;
+      gap: 60px;
+      animation: ticker 20s linear infinite;
+      white-space: nowrap;
+    }
+    .fact-item {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .fact-item strong { color: var(--sun); }
+    .fact-sep { color: var(--glow); }
+    @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 60px 24px 40px;
+      text-align: center;
+      border-top: 1px solid #1E3A5C;
+    }
+    footer .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      background: linear-gradient(135deg, var(--sun), var(--orange));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+    }
+    footer p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Tooltip on cell layers */
+    .tooltip-box {
+      display: none;
+      position: absolute;
+      right: 100%;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #0A1628;
+      border: 1px solid var(--glow);
+      border-radius: 10px;
+      padding: 12px 16px;
+      width: 220px;
+      font-size: 12px;
+      color: var(--white);
+      line-height: 1.5;
+      margin-right: 12px;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .cell-layer:hover .tooltip-box { display: block; }
+
+    /* Section divider */
+    .divider {
+      max-width: 1100px;
+      margin: 0 auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #1E3A5C, transparent);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════ AUTHOR BANNER ════ -->
+<div class="author-banner">
+  <div class="author-left">
+    <div class="author-sun-icon"></div>
+    <span class="author-site-name">☀ SOLAR PROJECT</span>
+  </div>
+  <div class="author-credit">
+    <div class="author-dot"></div>
+    MADE BY&nbsp;<strong>ANNAS SHAKEEL</strong>
+  </div>
+</div>
+
+<!-- ════ HERO ════ -->
+<div class="hero">
+  <div class="stars" id="stars"></div>
+
+  <div class="sun-wrapper">
+    <div class="sun-rays" id="rays"></div>
+    <div class="sun"></div>
+  </div>
+
+  <!-- Falling photons -->
+  <div id="photons"></div>
+
+  <div class="hero-content">
+    <p class="hero-label">☀ Photovoltaic Energy Guide</p>
+    <h1 class="hero-title">SOLAR<br>ENERGY</h1>
+    <p class="hero-sub">How sunlight becomes electricity — explained visually</p>
+    <div class="scroll-cta" onclick="document.getElementById('intro').scrollIntoView()">
+      <span>EXPLORE</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ HOUSE WITH SOLAR PANELS ════ -->
+<div class="house-section">
+  <div class="house-inner">
+    <p class="section-tag">00 — Live Scene</p>
+    <h2 class="section-title">Solar Home in Action</h2>
+    <p class="section-body">Sunlight hits the solar panels on the roof, generating electricity that powers the entire home — watch the photons travel and energy flow in real time.</p>
+
+    <div class="house-scene-wrap">
+      <div class="house-canvas">
+
+        <!-- SKY -->
+        <div class="scene-sky" id="sceneSky">
+          <!-- Animated scene sun -->
+          <div class="scene-sun"></div>
+
+          <!-- Sun beam lines radiating toward panels -->
+          <div class="sun-beams" id="sunBeams"></div>
+
+          <!-- Flying photons from sun to panels -->
+          <div class="flying-photon" style="--fpt:1.6s;--fpd:0s;--fpx:-220px;--fpy:185px;"></div>
+          <div class="flying-photon" style="--fpt:1.6s;--fpd:0.4s;--fpx:-260px;--fpy:200px;"></div>
+          <div class="flying-photon" style="--fpt:1.6s;--fpd:0.8s;--fpx:-200px;--fpy:175px;"></div>
+          <div class="flying-photon" style="--fpt:1.6s;--fpd:1.2s;--fpx:-240px;--fpy:195px;"></div>
+          <div class="flying-photon" style="--fpt:1.6s;--fpd:1.6s;--fpx:-280px;--fpy:210px;"></div>
+
+          <!-- Clouds -->
+          <div class="cloud" style="width:90px;height:22px;top:40px;left:-100px;--cspeed:22s;animation-delay:0s;">
+            <div style="position:absolute;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.07);top:-18px;left:15px;"></div>
+            <div style="position:absolute;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.07);top:-12px;left:40px;"></div>
+          </div>
+          <div class="cloud" style="width:120px;height:28px;top:80px;left:-100px;--cspeed:30s;animation-delay:8s;">
+            <div style="position:absolute;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,0.06);top:-22px;left:20px;"></div>
+            <div style="position:absolute;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.06);top:-16px;left:55px;"></div>
+          </div>
+          <div class="cloud" style="width:70px;height:18px;top:120px;left:-100px;--cspeed:25s;animation-delay:14s;">
+            <div style="position:absolute;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,0.05);top:-14px;left:10px;"></div>
+          </div>
+
+          <!-- Scene labels -->
+          <div class="scene-label" style="top:20px;left:14%;font-size:11px;">☀ SUNLIGHT (1000 W/m²)</div>
+          <div class="scene-label" style="top:65px;left:42%;color:var(--glow);">⚡ PHOTONS RELEASED</div>
+        </div>
+
+        <!-- HOUSE wrapper positioned relative to sky bottom -->
+        <div style="position:relative; display:flex; justify-content:center;">
+
+          <!-- House -->
+          <div class="house" id="theHouse">
+
+            <!-- Roof with solar panels -->
+            <div style="position:relative; width:340px;">
+              <!-- Roof shape -->
+              <div style="position:relative;">
+                <svg viewBox="0 0 340 120" width="340" style="display:block;">
+                  <!-- Roof base -->
+                  <polygon points="0,120 170,10 340,120" fill="#7A3B0A"/>
+                  <!-- Roof surface -->
+                  <polygon points="10,120 170,18 330,120" fill="#8B4513"/>
+                  <!-- Ridge highlight -->
+                  <line x1="170" y1="10" x2="170" y2="18" stroke="#A0522D" stroke-width="3"/>
+                  <!-- Solar panel area (left slope) -->
+                  <clipPath id="leftSlope">
+                    <polygon points="18,118 170,18 168,18 16,118"/>
+                  </clipPath>
+                  <!-- Solar panels left slope -->
+                  <g clip-path="url(#leftSlope)">
+                    <!-- Panel rows -->
+                    <rect x="22" y="40" width="56" height="22" rx="2" fill="#0B2A4A" stroke="#2980B9" stroke-width="1"/>
+                    <line x1="22" y1="51" x2="78" y2="51" stroke="#1A5F8A" stroke-width="0.5"/>
+                    <line x1="40" y1="40" x2="40" y2="62" stroke="#1A5F8A" stroke-width="0.5"/>
+                    <line x1="59" y1="40" x2="59" y2="62" stroke="#1A5F8A" stroke-width="0.5"/>
+
+                    <rect x="82" y="30" width="56" height="22" rx="2" fill="#0D3B5E" stroke="#2980B9" stroke-width="1"/>
+                    <line x1="82" y1="41" x2="138" y2="41" stroke="#1A5F8A" stroke-width="0.5"/>
+                    <line x1="100" y1="30" x2="100" y2="52" stroke="#1A5F8A" stroke-width="0.5"/>
+                    <line x1="119" y1="30" x2="119" y2="52" stroke="#1A5F8A" stroke-width="0.5"/>
+
+                    <rect x="22" y="67" width="56" height="22" rx="2" fill="#0B2A4A" stroke="#2980B9" stroke-width="1"/>
+                    <line x1="22" y1="78" x2="78" y2="78" stroke="#1A5F8A" stroke-width="0.5"/>
+                    <line x1="40" y1="67" x2="40" y2="89" stroke="#1A5F8A" stroke-width="0.5"/>
+                    <line x1="59" y1="67" x2="59" y2="89" stroke="#1A5F8A" stroke-width="0.5"/>
+
+                    <rect x="82" y="57" width="56" height="22" rx="2" fill="#0D3B5E" stroke="#2980B9" stroke-width="1"/>
+                    <line x1="82" y1="68" x2="138" y2="68" stroke="#1A5F8A" stroke-width="0.5"/>
+                    <line x1="100" y1="57" x2="100" y2="79" stroke="#1A5F8A" stroke-width="0.5"/>
+                    <line x1="119" y1="57" x2="119" y2="79" stroke="#1A5F8A" stroke-width="0.5"/>
+
+                    <rect x="22" y="94" width="56" height="22" rx="2" fill="#0B2A4A" stroke="#2980B9" stroke-width="1"/>
+                    <line x1="22" y1="105" x2="78" y2="105" stroke="#1A5F8A" stroke-width="0.5"/>
+
+                    <!-- Panel shine overlays -->
+                    <rect x="22" y="40" width="56" height="22" rx="2" fill="url(#panelGlow)" opacity="0.4" class="panel-shimmer"/>
+                    <rect x="82" y="30" width="56" height="22" rx="2" fill="url(#panelGlow)" opacity="0.4" class="panel-shimmer2"/>
+                  </g>
+
+                  <!-- Gradient definitions -->
+                  <defs>
+                    <linearGradient id="panelGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#4FC3F7" stop-opacity="0"/>
+                      <stop offset="50%" stop-color="#4FC3F7" stop-opacity="0.5"/>
+                      <stop offset="100%" stop-color="#4FC3F7" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Wire from panels down -->
+                  <line x1="150" y1="90" x2="150" y2="120" stroke="#4FC3F7" stroke-width="2" stroke-dasharray="4,3">
+                    <animate attributeName="stroke-dashoffset" from="0" to="14" dur="1s" repeatCount="indefinite"/>
+                  </line>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Walls -->
+            <div class="house-walls">
+              <!-- Windows -->
+              <div class="windows">
+                <div class="window"></div>
+                <div class="window" style="animation-delay:1s;"></div>
+              </div>
+              <!-- Door -->
+              <div class="door">
+                <div class="door-knob"></div>
+              </div>
+              <!-- Electricity wire on wall -->
+              <div class="elec-wire" style="height:140px;"></div>
+              <div class="elec-spark" style="--st:1.8s;--sd:0s;"></div>
+              <div class="elec-spark" style="--st:1.8s;--sd:0.6s;"></div>
+              <div class="elec-spark" style="--st:1.8s;--sd:1.2s;"></div>
+              <!-- Inverter box label -->
+              <div style="position:absolute;right:36px;bottom:20px;background:#0A1628;border:1px solid #2980B9;border-radius:6px;padding:4px 8px;font-family:'Space Mono',monospace;font-size:9px;color:#4FC3F7;letter-spacing:1px;">INVERTER</div>
+              <!-- Energy powered label -->
+              <div class="energy-label">SOLAR POWERED</div>
+            </div>
+          </div>
+
+          <!-- Trees -->
+          <div class="tree" style="left:5%; bottom:0;">
+            <div class="tree-top2"></div>
+            <div class="tree-top"></div>
+            <div class="tree-trunk"></div>
+          </div>
+          <div class="tree" style="right:6%; bottom:0;">
+            <div class="tree-top2"></div>
+            <div class="tree-top"></div>
+            <div class="tree-trunk"></div>
+          </div>
+          <div class="tree" style="left:12%; bottom:0; transform:scale(0.75);">
+            <div class="tree-top2"></div>
+            <div class="tree-top"></div>
+            <div class="tree-trunk"></div>
+          </div>
+
+        </div>
+
+        <!-- Ground strip -->
+        <div class="scene-ground">
+          <!-- Grass tufts via inline SVG -->
+          <svg viewBox="0 0 860 80" width="100%" height="80" style="position:absolute;bottom:0;">
+            <rect width="860" height="80" fill="#1A3A1A"/>
+            <rect width="860" height="10" fill="#27AE60" y="0"/>
+            <!-- Driveway -->
+            <rect x="370" y="0" width="120" height="80" fill="#2C2C2C"/>
+            <rect x="420" y="0" width="20" height="80" fill="#3A3A3A"/>
+          </svg>
+        </div>
+
+      </div><!-- end house-canvas -->
+    </div><!-- end scene-wrap -->
+
+    <!-- Scene stat bar -->
+    <div class="scene-stats">
+      <div class="scene-stat">
+        <div class="scene-stat-val" style="color:var(--sun);">1400W</div>
+        <div class="scene-stat-lbl">PANEL OUTPUT</div>
+      </div>
+      <div class="scene-stat">
+        <div class="scene-stat-val" style="color:var(--glow);">7 kWh</div>
+        <div class="scene-stat-lbl">DAILY ENERGY</div>
+      </div>
+      <div class="scene-stat">
+        <div class="scene-stat-val" style="color:var(--green);">6</div>
+        <div class="scene-stat-lbl">PANELS INSTALLED</div>
+      </div>
+      <div class="scene-stat">
+        <div class="scene-stat-val" style="color:#E74C3C;">0 kg</div>
+        <div class="scene-stat-lbl">CO₂ EMISSIONS</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ════ WHAT IS SOLAR ════ -->
+<section id="intro">
+  <p class="section-tag">01 — Introduction</p>
+  <h2 class="section-title">What Is Solar Energy?</h2>
+  <p class="section-body">
+    Solar energy is the radiant light and heat emitted by the Sun. Solar panels — also called photovoltaic (PV) panels — capture this energy and convert it directly into electricity using the <strong style="color:var(--sun)">photoelectric effect</strong>, discovered by Albert Einstein in 1905 (and earning him the Nobel Prize).
+  </p>
+
+  <div class="what-grid">
+    <div class="what-card">
+      <div class="icon">⚛️</div>
+      <h3>Photoelectric Effect</h3>
+      <p>When photons (light particles) strike a semiconductor material, they knock electrons loose, generating an electric current. This quantum phenomenon is the foundation of all solar cells.</p>
+    </div>
+    <div class="what-card">
+      <div class="icon">🔋</div>
+      <h3>Direct Current (DC)</h3>
+      <p>Solar panels produce DC electricity. An inverter then converts this into AC (alternating current) so it can power your home appliances and connect to the grid.</p>
+    </div>
+    <div class="what-card">
+      <div class="icon">🌍</div>
+      <h3>Clean & Renewable</h3>
+      <p>The Sun delivers more energy to Earth in one hour than humanity uses in an entire year. Solar produces zero emissions during operation — the cleanest energy available.</p>
+    </div>
+    <div class="what-card">
+      <div class="icon">⚡</div>
+      <h3>Silicon Semiconductor</h3>
+      <p>Most solar cells use silicon — the same element in computer chips. Silicon's atomic structure makes it perfect for absorbing photons and releasing electrons in a controlled way.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════ SOLAR CELL DIAGRAM ════ -->
+<div class="diagram-section">
+  <div class="diagram-inner">
+    <p class="section-tag">02 — Inside the Cell</p>
+    <h2 class="section-title">Anatomy of a Solar Cell</h2>
+    <p class="section-body">A solar cell is a sandwich of specially treated silicon layers. Each layer plays a critical role in capturing photons and converting them into flowing electrons. Hover each layer to learn more.</p>
+
+    <div class="solar-cell-diagram">
+      <!-- Photon beam -->
+      <div style="text-align:center; margin-bottom:8px;">
+        <span style="font-family:'Space Mono',monospace; font-size:11px; letter-spacing:3px; color:var(--sun);">☀ INCOMING PHOTONS</span>
+      </div>
+      <div class="photon-beam">
+        <div class="beam-particle"></div>
+        <div class="beam-particle"></div>
+        <div class="beam-particle"></div>
+        <div class="beam-particle"></div>
+        <div class="beam-particle"></div>
+      </div>
+
+      <!-- Layer stack -->
+      <div class="cell-stack">
+        <div class="cell-layer anti-reflect">
+          <span class="layer-name">Anti-Reflection Coating</span>
+          <div class="tooltip-box">Reduces light reflection from 30% to less than 1%, maximising photon absorption into the cell.</div>
+          <span class="layer-desc">Traps maximum sunlight</span>
+        </div>
+        <div class="cell-layer n-type">
+          <span class="layer-name">N-Type Silicon Layer</span>
+          <div class="tooltip-box">Doped with phosphorus. Has extra free electrons (negative charge carriers) ready to flow when excited by photons.</div>
+          <span class="layer-desc">Phosphorus-doped, electron-rich</span>
+        </div>
+        <div class="cell-layer junction">
+          <span class="layer-name">P-N Junction</span>
+          <div class="tooltip-box">The magic zone! An electric field forms here that pushes electrons one way and "holes" the other, creating a natural diode that drives current flow.</div>
+          <span class="layer-desc">Built-in electric field</span>
+        </div>
+        <div class="cell-layer p-type">
+          <span class="layer-name">P-Type Silicon Layer</span>
+          <div class="tooltip-box">Doped with boron. Has "holes" (positive charge carriers). Electrons from the N-type fill these holes, completing the circuit.</div>
+          <span class="layer-desc">Boron-doped, hole-rich</span>
+        </div>
+        <div class="cell-layer back-contact">
+          <span class="layer-name">Metal Back Contact</span>
+          <div class="tooltip-box">Conducts the generated electricity out of the cell and into the external circuit (wires, inverter, your home).</div>
+          <span class="layer-desc">Electrical output terminal</span>
+        </div>
+      </div>
+
+      <!-- Electron flow indicator -->
+      <div class="electron-flow" style="margin-top: 16px;">
+        <div class="e-dot"></div>
+        <div class="e-dot"></div>
+        <div class="e-dot"></div>
+        <span style="margin-left:8px">ELECTRON FLOW → ELECTRICITY</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ STEP-BY-STEP PROCESS ════ -->
+<div class="steps-section">
+  <div class="steps-inner">
+    <p class="section-tag">03 — The Process</p>
+    <h2 class="section-title">6 Steps: Sun to Socket</h2>
+    <p class="section-body">From sunlight hitting the panel to powering your refrigerator — here's exactly what happens, step by step.</p>
+
+    <div class="steps-grid" id="stepsGrid">
+      <div class="step-item">
+        <div class="step-num">01</div>
+        <div class="step-title">Photon Absorption</div>
+        <p class="step-text">Sunlight (photons) strikes the anti-reflection coating and penetrates into the silicon layers of the solar cell.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">02</div>
+        <div class="step-title">Electron Excitation</div>
+        <p class="step-text">Photons with enough energy knock electrons from their atomic bonds, creating free electron-hole pairs throughout the silicon.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">03</div>
+        <div class="step-title">Charge Separation</div>
+        <p class="step-text">The P-N junction's built-in electric field sweeps electrons toward the N-layer and holes toward the P-layer — separating charges.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">04</div>
+        <div class="step-title">DC Current Flow</div>
+        <p class="step-text">Electrons travel through metal contacts and wires as direct current (DC) electricity to the inverter or battery.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">05</div>
+        <div class="step-title">DC → AC Inversion</div>
+        <p class="step-text">A solar inverter converts DC power into 230V/50Hz alternating current (AC) — the standard electricity used in homes.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">06</div>
+        <div class="step-title">Power Your Home</div>
+        <p class="step-text">Clean electricity flows into your home's circuit panel, powering lights, appliances, and devices — or feeding surplus back to the grid.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ════ LIVE SIMULATOR ════ -->
+<div class="sim-section">
+  <div class="sim-inner">
+    <p class="section-tag">04 — Interactive Simulator</p>
+    <h2 class="section-title">Solar Output Calculator</h2>
+    <p class="section-body">Adjust sunlight intensity and panel area to see how much power a solar array generates in real time.</p>
+
+    <div class="simulator">
+      <div class="sim-controls">
+        <div class="control-group">
+          <label>SUNLIGHT INTENSITY</label>
+          <input type="range" id="sunIntensity" min="0" max="100" value="70" oninput="updateSim()"/>
+          <div class="control-value" id="sunVal">700 W/m²</div>
+        </div>
+        <div class="control-group">
+          <label>PANEL AREA</label>
+          <input type="range" id="panelArea" min="1" max="50" value="10" oninput="updateSim()"/>
+          <div class="control-value" id="areaVal">10 m²</div>
+        </div>
+        <div class="control-group">
+          <label>PANEL EFFICIENCY</label>
+          <input type="range" id="efficiency" min="10" max="25" value="20" oninput="updateSim()"/>
+          <div class="control-value" id="effVal">20%</div>
+        </div>
+        <div class="control-group">
+          <label>TILT ANGLE</label>
+          <input type="range" id="tiltAngle" min="0" max="90" value="30" oninput="updateSim()"/>
+          <div class="control-value" id="tiltVal">30°</div>
+        </div>
+      </div>
+
+      <div class="sim-output">
+        <div class="output-card">
+          <div class="output-label">POWER OUTPUT</div>
+          <div class="output-value" id="powerOut" style="color: var(--sun)">0</div>
+          <div class="output-unit">Watts</div>
+        </div>
+        <div class="output-card">
+          <div class="output-label">DAILY ENERGY</div>
+          <div class="output-value" id="dailyOut" style="color: var(--glow)">0</div>
+          <div class="output-unit">kWh / day</div>
+        </div>
+        <div class="output-card">
+          <div class="output-label">CO₂ SAVED</div>
+          <div class="output-value" id="co2Out" style="color: var(--green)">0</div>
+          <div class="output-unit">kg / year</div>
+        </div>
+      </div>
+
+      <div class="energy-bar-wrap">
+        <div class="energy-bar-label">ENERGY GENERATION LEVEL</div>
+        <div class="energy-bar-bg">
+          <div class="energy-bar-fill" id="energyBar" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ TYPES OF PANELS ════ -->
+<div class="types-section">
+  <div class="types-inner">
+    <p class="section-tag">05 — Panel Types</p>
+    <h2 class="section-title">3 Types of Solar Panels</h2>
+    <p class="section-body">Not all solar panels are equal. The type of silicon used affects efficiency, cost, and appearance.</p>
+
+    <div class="types-grid">
+      <div class="type-card mono">
+        <div class="type-efficiency">20–24%</div>
+        <div class="type-name">EFFICIENCY RANGE</div>
+        <h3>Monocrystalline</h3>
+        <p>Cut from a single silicon crystal, these are the most efficient and long-lasting panels. Their uniform black appearance and rounded corners are distinctive. Best choice for limited roof space.</p>
+        <div class="type-badges">
+          <span class="badge">Highest Efficiency</span>
+          <span class="badge">Longest Lifespan</span>
+          <span class="badge">Premium Cost</span>
+        </div>
+      </div>
+      <div class="type-card poly">
+        <div class="type-efficiency">15–17%</div>
+        <div class="type-name">EFFICIENCY RANGE</div>
+        <h3>Polycrystalline</h3>
+        <p>Made from many silicon crystal fragments melted together. Slightly less efficient than monocrystalline but more affordable. Identified by their blue speckled appearance. Popular for residential use.</p>
+        <div class="type-badges">
+          <span class="badge">Mid Efficiency</span>
+          <span class="badge">Cost Effective</span>
+          <span class="badge">Blue Color</span>
+        </div>
+      </div>
+      <div class="type-card thin">
+        <div class="type-efficiency">10–13%</div>
+        <div class="type-name">EFFICIENCY RANGE</div>
+        <h3>Thin-Film</h3>
+        <p>Deposited as ultra-thin layers of photovoltaic material on glass or plastic. Flexible, lightweight, and performs better in low-light and high-temperature conditions. Used in large utility farms and unique applications.</p>
+        <div class="type-badges">
+          <span class="badge">Flexible</span>
+          <span class="badge">Low-Light Works</span>
+          <span class="badge">Lowest Cost/W</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ FACTS TICKER ════ -->
+<div class="facts-band">
+  <div class="facts-ticker" id="ticker">
+    <span class="fact-item"><strong>173,000 TW</strong> — energy Earth receives from Sun <span class="fact-sep">✦</span></span>
+    <span class="fact-item"><strong>1,367 W/m²</strong> — solar constant outside atmosphere <span class="fact-sep">✦</span></span>
+    <span class="fact-item"><strong>25 years</strong> — typical panel warranty <span class="fact-sep">✦</span></span>
+    <span class="fact-item"><strong>4.6 billion</strong> — years the Sun has been shining <span class="fact-sep">✦</span></span>
+    <span class="fact-item"><strong>29%</strong> — theoretical max efficiency (Shockley-Queisser limit) <span class="fact-sep">✦</span></span>
+    <span class="fact-item"><strong>1839</strong> — year the photoelectric effect was first observed <span class="fact-sep">✦</span></span>
+    <span class="fact-item"><strong>173,000 TW</strong> — energy Earth receives from Sun <span class="fact-sep">✦</span></span>
+    <span class="fact-item"><strong>1,367 W/m²</strong> — solar constant outside atmosphere <span class="fact-sep">✦</span></span>
+    <span class="fact-item"><strong>25 years</strong> — typical panel warranty <span class="fact-sep">✦</span></span>
+    <span class="fact-item"><strong>4.6 billion</strong> — years the Sun has been shining <span class="fact-sep">✦</span></span>
+    <span class="fact-item"><strong>29%</strong> — theoretical max efficiency (Shockley-Queisser limit) <span class="fact-sep">✦</span></span>
+    <span class="fact-item"><strong>1839</strong> — year the photoelectric effect was first observed <span class="fact-sep">✦</span></span>
+  </div>
+</div>
+
+<!-- ════ FOOTER ════ -->
+<footer>
+  <div class="logo">☀ SOLAR PROJECT</div>
+  <p>An educational guide to photovoltaic technology<br>
+  Sunlight → Photons → Electrons → Electricity → Your Home</p>
+  <p style="margin-top: 20px; font-family:'Bebas Neue',sans-serif; font-size:22px; background:linear-gradient(135deg,#4FC3F7,#00E676); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; letter-spacing:2px;">
+    Made by Annas Shakeel
+  </p>
+  <p style="margin-top: 8px; font-family:'Space Mono',monospace; font-size:10px; color:#445566;">
+    Built with pure HTML · CSS · JavaScript
+  </p>
+</footer>
+
+<script>
+  // ── SUN BEAMS toward roof ──
+  const sunBeamsEl = document.getElementById('sunBeams');
+  if (sunBeamsEl) {
+    const angles = [-135, -150, -160, -120, -145, -155, -130];
+    angles.forEach((a, i) => {
+      const b = document.createElement('div');
+      b.className = 'beam-line';
+      b.style.cssText = `
+        position:absolute;top:50%;left:50%;
+        width:1px;height:${90 + i*8}px;
+        transform:rotate(${a}deg);transform-origin:top center;
+        background:linear-gradient(to bottom,#FFD93DAA,transparent);
+        animation-delay:${i*0.18}s;
+      `;
+      sunBeamsEl.appendChild(b);
+    });
+  }
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.setProperty('--d', (2 + Math.random() * 4) + 's');
+    s.style.setProperty('--delay', (Math.random() * 5) + 's');
+    s.style.setProperty('--op', (0.3 + Math.random() * 0.7).toFixed(2));
+    starsEl.appendChild(s);
+  }
+
+  // ── SUN RAYS ──
+  const raysEl = document.getElementById('rays');
+  for (let i = 0; i < 16; i++) {
+    const r = document.createElement('div');
+    r.className = 'ray';
+    r.style.transform = `translateX(-50%) rotate(${i * 22.5}deg) translateY(-100%)`;
+    raysEl.appendChild(r);
+  }
+
+  // ── FALLING PHOTONS ──
+  const photonsEl = document.getElementById('photons');
+  for (let i = 0; i < 12; i++) {
+    const p = document.createElement('div');
+    p.className = 'photon';
+    p.style.left = (30 + Math.random() * 40) + '%';
+    p.style.setProperty('--fd', (1.5 + Math.random() * 2) + 's');
+    p.style.setProperty('--fdelay', (Math.random() * 3) + 's');
+    p.style.setProperty('--fx', (Math.random() * 60 - 30) + 'px');
+    photonsEl.appendChild(p);
+  }
+
+  // ── SIMULATOR ──
+  function updateSim() {
+    const intensity = parseInt(document.getElementById('sunIntensity').value);
+    const area = parseInt(document.getElementById('panelArea').value);
+    const eff = parseInt(document.getElementById('efficiency').value);
+    const tilt = parseInt(document.getElementById('tiltAngle').value);
+
+    const wm2 = intensity * 10;
+    document.getElementById('sunVal').textContent = wm2 + ' W/m²';
+    document.getElementById('areaVal').textContent = area + ' m²';
+    document.getElementById('effVal').textContent = eff + '%';
+    document.getElementById('tiltVal').textContent = tilt + '°';
+
+    // Tilt factor (cos of angle from optimal ~30°)
+    const tiltFactor = Math.cos(Math.abs(tilt - 30) * Math.PI / 180);
+    const power = Math.round(wm2 * area * (eff / 100) * tiltFactor);
+    const daily = ((power * 5) / 1000).toFixed(2); // 5 peak sun hours
+    const co2 = Math.round(daily * 365 * 0.233); // 0.233 kg CO2 per kWh (grid avg)
+    const barPct = Math.min(100, Math.round((power / 12500) * 100));
+
+    document.getElementById('powerOut').textContent = power.toLocaleString();
+    document.getElementById('dailyOut').textContent = daily;
+    document.getElementById('co2Out').textContent = co2.toLocaleString();
+    document.getElementById('energyBar').style.width = barPct + '%';
+  }
+  updateSim();
+
+  // ── SCROLL ANIMATION FOR STEPS ──
+  const steps = document.querySelectorAll('.step-item');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 150);
+      }
+    });
+  }, { threshold: 0.2 });
+  steps.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
